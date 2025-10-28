@@ -1,48 +1,99 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tinder Swipe Demo</title>
-<style>
-  body {
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background: #f0f0f0;
-  }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tinder Swipe Demo</title>
+    <style>
+      body {
+        background-color: #1e1e1e;
+        color: #f5f5f5;
+        font-family: "Arial", sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+      }
 
-  #card-container {
-    position: relative;
-    width: 300px;
-    height: 400px;
-  }
+      #card-container {
+        position: relative;
+        width: 300px;
+        height: 400px;
+        margin: 50px auto;
+      }
 
-  .card {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 24px;
-    user-select: none;
-    cursor: grab;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-  }
+      .card {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: #2a2a2a;
+        border-radius: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        box-sizing: border-box;
+        user-select: none;
+        cursor: grab;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
 
-  .hidden {
-    display: none;
-  }
-</style>
-</head>
-<body>
-<div id="card-container"></div>
-<script src="./js/swipe.js"></script>
-</body>
+      .card img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+      }
+
+      .card h2 {
+        margin: 5px 0;
+        font-size: 20px;
+      }
+
+      .card p {
+        font-size: 14px;
+        color: #ccc;
+        text-align: center;
+        margin: 5px 0 10px 0;
+      }
+
+      .card span {
+        font-size: 14px;
+        font-weight: bold;
+        color: #9b59b6;
+      }
+
+      /* Labels “Agregar” / “Pasar” */
+      .label {
+        position: absolute;
+        top: 20px;
+        font-size: 24px;
+        font-weight: bold;
+        padding: 5px 15px;
+        border-radius: 10px;
+        opacity: 0;
+        pointer-events: none;
+        background: rgba(0, 0, 0, 0.5);
+      }
+
+      .add {
+        left: 20px;
+        color: #4caf50;
+      }
+
+      .skip {
+        right: 20px;
+        color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="card-container"></div>
+
+    <script src="./js/swipe.js"></script>
+  </body>
 </html>
